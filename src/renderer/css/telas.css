@@ -1,0 +1,706 @@
+/* entrada */
+
+.entrada {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: var(--painel);
+}
+
+.capa-entrada {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+  background: linear-gradient(150deg, #0d3b38, #0b5a53);
+  color: #d9eeeb;
+  font-size: 18px;
+}
+
+.capa-entrada p {
+  max-width: 24em;
+}
+
+.capa-entrada .marca-grande {
+  color: #fff;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pulso {
+  width: 100%;
+  margin: 28px 0;
+}
+
+.pulso path {
+  fill: none;
+  stroke: #5fd0c3;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.caixa-entrada {
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+}
+
+#conteudo-entrada {
+  display: grid;
+  gap: 14px;
+}
+
+#conteudo-entrada button {
+  justify-content: center;
+}
+
+#conteudo-entrada button.link {
+  justify-content: start;
+}
+
+/* estrutura */
+
+.app {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 224px 1fr;
+}
+
+.lateral {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+  background: linear-gradient(180deg, #0d3b38, #0a4a45);
+  color: #fff;
+  overflow-y: auto;
+}
+
+.marca {
+  padding: 0 10px 20px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.lateral nav {
+  display: grid;
+  gap: 2px;
+}
+
+.lateral button {
+  width: 100%;
+  border-color: transparent;
+  background: none;
+  color: #d3e8e5;
+  text-align: left;
+}
+
+.lateral button:hover {
+  background: #15504b;
+}
+
+.lateral button[aria-current] {
+  background: #fff;
+  color: #0d3b38;
+  font-weight: 600;
+}
+
+.lateral :focus-visible {
+  outline-color: #fff;
+}
+
+.conta {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.quem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 10px;
+}
+
+.quem > div {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.quem div span {
+  color: #a9d5d0;
+  font-size: 14px;
+}
+
+.conta button {
+  padding: 7px 12px;
+}
+
+.lateral .avatar {
+  background: #fff;
+  color: #0d3b38;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--selecao);
+  color: var(--destaque);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--painel);
+}
+
+.busca {
+  flex: 1;
+  max-width: 520px;
+}
+
+.faixa {
+  min-width: 0;
+  border-color: transparent;
+  background: var(--ruim-fundo);
+  color: var(--ruim);
+  font-weight: 600;
+}
+
+.faixa:hover {
+  border-color: var(--ruim);
+  background: var(--ruim-fundo);
+}
+
+.faixa span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+main {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+}
+
+main > * + *, section > * + * {
+  margin-top: 16px;
+}
+
+main > h2, main > section {
+  margin-top: 32px;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+}
+
+.filtros > * {
+  margin-bottom: 6px;
+}
+
+.filtros > label:not(.caixa) {
+  width: 240px;
+  margin-bottom: 0;
+}
+
+/* painel */
+
+.data::first-letter {
+  text-transform: uppercase;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.numero, .hospital, .orientacao {
+  border-color: var(--borda);
+  border-radius: 12px;
+  background: var(--painel);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+  text-align: left;
+}
+
+.numero:hover, .hospital:hover, .orientacao:hover {
+  border-color: var(--destaque);
+  background: var(--painel);
+}
+
+.numero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  padding: 16px 18px;
+}
+
+.numero .icone {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.numero .icone, .hospital > .icone, .orientacao .icone {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--selecao);
+  color: var(--destaque);
+}
+
+.numero strong {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.numero span {
+  color: var(--texto-fraco);
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+.colunas > section + section {
+  margin-top: 0;
+}
+
+.colunas .cabecalho {
+  min-height: 0;
+}
+
+.colunas .cabecalho button {
+  padding: 0;
+}
+
+.hospitais, .mural {
+  display: grid;
+  gap: 10px;
+}
+
+.hospital {
+  gap: 14px;
+  width: 100%;
+  padding: 12px 16px;
+}
+
+.nome-hospital {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.pedido {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 10px;
+  background: var(--atencao-fundo);
+  color: var(--atencao);
+  font-weight: 600;
+}
+
+.pedido span {
+  flex: 1;
+}
+
+.alerta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--ruim-fundo);
+  color: var(--ruim);
+  font-weight: 600;
+}
+
+/* tabelas */
+
+.rolagem {
+  overflow-x: auto;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--painel);
+  box-shadow: var(--sombra);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: var(--texto-fraco);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+tbody tr:hover {
+  background: var(--selecao);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.editavel {
+  padding: 3px 4px;
+}
+
+td.editavel > button {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-color: transparent;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+td.editavel > button:hover {
+  border-color: var(--borda-campo);
+  background: var(--selecao);
+}
+
+td.editavel > input, td.editavel > select {
+  min-width: 120px;
+}
+
+.pessoa {
+  min-width: 145px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prazo {
+  color: var(--destaque);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.botoes {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.botoes button.link {
+  padding: 4px;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.bom {
+  background: var(--bom-fundo);
+  color: var(--bom);
+}
+
+.atencao {
+  background: var(--atencao-fundo);
+  color: var(--atencao);
+}
+
+.ruim {
+  background: var(--ruim-fundo);
+  color: var(--ruim);
+}
+
+.neutro {
+  background: var(--selecao);
+  color: var(--destaque);
+}
+
+.vazio {
+  color: var(--texto-fraco);
+}
+
+/* cartões */
+
+.clinicas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.lista-avisos {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--painel);
+  box-shadow: var(--sombra);
+  overflow-wrap: anywhere;
+}
+
+.cartao .acoes {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.com-icone, .topo-aviso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.com-icone {
+  color: var(--texto-fraco);
+}
+
+.topo-aviso .detalhe:last-child {
+  margin-left: auto;
+}
+
+/* abas e orientações */
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.abas button {
+  border-color: var(--borda-campo);
+  border-radius: 20px;
+  background: var(--painel);
+  color: var(--texto);
+}
+
+.abas button:hover {
+  background: var(--selecao);
+}
+
+.abas button[aria-pressed="true"] {
+  border-color: var(--destaque);
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+}
+
+.orientacoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.orientacao {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px;
+}
+
+.orientacao strong {
+  font-size: 17px;
+}
+
+.leitura {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+  padding: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--painel);
+  box-shadow: var(--sombra);
+}
+
+.leitura h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.leitura .resumo {
+  font-size: 18px;
+}
+
+.informar, .atencao-medica, .bloco {
+  display: grid;
+  gap: 10px;
+}
+
+.informar p {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.atencao-medica {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--ruim-fundo);
+  color: var(--ruim);
+}
+
+.fonte button.link {
+  padding-left: 0;
+}
+
+.titulo-cartao {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 2px 8px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.mensagem {
+  white-space: pre-wrap;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+}
+
+dt {
+  color: var(--texto-fraco);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* janela e recado */
+
+.codigo {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--selecao);
+  font: 700 19px/1.4 Consolas, monospace;
+  text-align: center;
+  user-select: all;
+}
+
+@media (max-width: 1100px) {
+  .numeros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .colunas {
+    grid-template-columns: 1fr;
+  }
+}
+
+dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--painel);
+  color: var(--texto);
+}
+
+dialog.larga {
+  width: min(680px, calc(100vw - 32px));
+}
+
+dialog.larga .campos {
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+}
+
+dialog.larga label:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+dialog form {
+  display: grid;
+  gap: 16px;
+}
+
+.recado {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  max-width: 380px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #0d3b38;
+  color: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.3);
+}
+
+.recado-erro {
+  background: #8f1d1d;
+}

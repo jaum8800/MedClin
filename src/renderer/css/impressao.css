@@ -1,0 +1,79 @@
+/* Preto no branco e sem fundos, para gastar pouca tinta */
+
+@page {
+  margin: 12mm;
+}
+
+:root, :root[data-tema] {
+  color-scheme: light;
+}
+
+.so-impressao {
+  display: block;
+}
+
+.lateral, .topo, .filtros, .nao-imprimir, .recado, dialog {
+  display: none !important;
+}
+
+.app, .principal, main {
+  display: block;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+}
+
+* {
+  background: none !important;
+  color: #000 !important;
+  box-shadow: none !important;
+}
+
+body {
+  font-size: 11px;
+}
+
+.rolagem {
+  border: none;
+  overflow: visible;
+}
+
+th, td, td.editavel {
+  padding: 4px 6px;
+  border-bottom: 1px solid #999;
+}
+
+td.editavel > button {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+
+.etiqueta, .tag {
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+
+.tag:not(:last-child)::after {
+  content: ',';
+}
+
+tr, .cartao {
+  break-inside: avoid;
+}
+
+.leitura, .cartao, .atencao-medica {
+  padding: 8px 0;
+  border: none;
+}
+
+.leitura {
+  font-size: 14px;
+}
+
+.atencao-medica {
+  padding: 8px 12px;
+  border: 2px solid #000;
+}
