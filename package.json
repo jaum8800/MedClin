@@ -1,0 +1,44 @@
+{
+  "name": "medclin",
+  "productName": "MedClin",
+  "version": "1.2.0",
+  "description": "Consulta de médicos, encaixes e rede credenciada por hospital",
+  "author": "João Vitor Sousa",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "build": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "br.com.jaum8800.medclin",
+    "files": [
+      "src/**/*",
+      "exemplo/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "MedClin-Instalador-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "MedClin-Portatil-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
