@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# dados reais nunca entram no repositório
+dados/
+backup/
+database.json
+usuarios.json
+logs.json
+!exemplo/database.json
