@@ -11,11 +11,12 @@ const NOME_DA_COLECAO = {
   hospitais: 'hospital',
   medicos: 'médico',
   credenciadas: 'credenciada',
-  avisos: 'aviso'
+  avisos: 'aviso',
+  orientacoes: 'orientação'
 };
 
 function bancoVazio() {
-  return { hospitais: [], medicos: [], credenciadas: [], avisos: [] };
+  return { hospitais: [], medicos: [], credenciadas: [], avisos: [], orientacoes: [] };
 }
 
 function criarBanco(pasta) {
@@ -24,7 +25,10 @@ function criarBanco(pasta) {
   const pastaBackup = path.join(pasta, 'backup');
 
   function ler() {
-    return lerJson(arquivo, bancoVazio());
+    // Bancos da versão 1.1 não têm orientações nem categoria nos avisos
+    const db = { ...bancoVazio(), ...lerJson(arquivo, {}) };
+    for (const aviso of db.avisos) aviso.categoria ||= 'aviso';
+    return db;
   }
 
   function lerLogs() {
@@ -79,6 +83,7 @@ function criarBanco(pasta) {
     return alterar(autor, db => {
       conferirVinculos(db, colecao, limpo);
       const nome = limpo.nome || limpo.titulo;
+      if (colecao === 'orientacoes') limpo.atualizadoEm = new Date().toISOString();
 
       if (!registro.id) {
         const novo = { id: randomUUID(), versao: 1, ...limpo };
@@ -117,11 +122,11 @@ function criarBanco(pasta) {
     });
   }
 
-  async function importar(autor, conteudo) {
+  async function importar(autor, conteudo, acao = 'Importou um backup') {
     const novo = conferirBackup(conteudo);
     return alterar(autor, db => {
       Object.assign(db, novo);
-      return { acao: 'Importou um backup' };
+      return { acao };
     });
   }
 
@@ -162,13 +167,17 @@ function conferirBackup(conteudo) {
   try {
     for (const colecao of COLECOES) {
       const ids = new Set();
-      novo[colecao] = conteudo[colecao].map(item => {
+      const lista = colecao === 'orientacoes' ? conteudo[colecao] ?? [] : conteudo[colecao];
+      novo[colecao] = lista.map(item => {
         if (typeof item.id !== 'string' || !item.id || ids.has(item.id)) throw new Error('id');
         ids.add(item.id);
         const limpo = { id: item.id, versao: Number(item.versao) || 1, ...validar(colecao, item) };
         if (colecao === 'avisos') {
           limpo.autor = String(item.autor || '');
           limpo.data = new Date(item.data).toISOString();
+        }
+        if (colecao === 'orientacoes') {
+          limpo.atualizadoEm = new Date(item.atualizadoEm).toISOString();
         }
         return limpo;
       });

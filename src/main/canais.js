@@ -55,15 +55,33 @@ function registrarCanais(configuracao, janela) {
     usuario: sessao ? usuarios().buscar(sessao) : null
   }));
 
+  function carregarExemplo(autor) {
+    const exemplo = path.join(app.getAppPath(), 'exemplo', 'database.json');
+    return banco().importar(autor, JSON.parse(fs.readFileSync(exemplo, 'utf8')), 'Carregou os dados fictícios');
+  }
+
   responder('sessao:primeiroAcesso', async dados => {
-    const usuario = await usuarios().criarPrimeiro(dados);
+    const { usuario, codigo } = await usuarios().criarPrimeiro(dados);
     sessao = usuario.id;
-    if (dados.comExemplo) {
-      const exemplo = path.join(app.getAppPath(), 'exemplo', 'database.json');
-      await banco().importar(usuario, JSON.parse(fs.readFileSync(exemplo, 'utf8')));
-    }
-    return usuario;
+    if (dados.comExemplo) await carregarExemplo(usuario);
+    return { usuario, codigo };
   });
+
+  responder('sessao:pedirSenha', login => usuarios().pedirSenha(login));
+
+  responder('sessao:recuperar', async (login, codigo, senhaNova) => {
+    const resultado = await usuarios().recuperar(login, codigo, senhaNova);
+    sessao = resultado.usuario.id;
+    banco().registrar(resultado.usuario, 'Recuperou o acesso com o código');
+    return resultado;
+  });
+
+  protegido('sessao:trocarSenha', TODOS, (autor, atual, nova) =>
+    usuarios().trocarSenha(autor.login, atual, nova));
+
+  protegido('users:newCode', SO_TI, autor => usuarios().novoCodigo(autor.id));
+
+  protegido('db:loadExample', SO_TI, autor => carregarExemplo(autor));
 
   responder('sessao:entrar', async (login, senha) => {
     const usuario = await usuarios().entrar(login, senha);
@@ -176,7 +194,7 @@ function registrarCanais(configuracao, janela) {
 
   responder('shell:open', endereco => {
     const url = new URL(endereco);
-    if (url.protocol !== 'https:' || url.hostname !== 'www.google.com') {
+    if (url.protocol !== 'https:' || !['www.google.com', 'www.gov.br'].includes(url.hostname)) {
       throw new Error('Endereço não permitido.');
     }
     return shell.openExternal(url.href);

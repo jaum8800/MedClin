@@ -27,7 +27,19 @@ const CAMPOS = {
   },
   avisos: {
     titulo: texto(80, true),
-    mensagem: texto(500, true)
+    mensagem: texto(500, true),
+    categoria: opcao('aviso', 'noticia', 'urgente'),
+    fixado: { tipo: 'booleano' }
+  },
+  orientacoes: {
+    tipo: opcao('doenca', 'procedimento', 'prazo'),
+    titulo: texto(100, true),
+    prazo: texto(60),
+    resumo: texto(400, true),
+    informar: texto(1500),
+    atencao: texto(800),
+    fonte: texto(200),
+    link: { tipo: 'link', max: 300 }
   }
 };
 
@@ -36,7 +48,8 @@ const NOMES = {
   hospitalId: 'Hospital',
   especialidade: 'Especialidade',
   titulo: 'Título',
-  mensagem: 'Mensagem'
+  mensagem: 'Mensagem',
+  resumo: 'Resumo'
 };
 
 function valorValido(campo, regra, valor) {
@@ -58,6 +71,9 @@ function valorValido(campo, regra, valor) {
   if (regra.obrigatorio && !limpo) throw new Error(`Preencha o campo ${NOMES[campo] || campo}.`);
   if (limpo.length > regra.max) {
     throw new Error(`${NOMES[campo] || campo} aceita até ${regra.max} caracteres.`);
+  }
+  if (regra.tipo === 'link' && limpo && !limpo.startsWith('https://www.gov.br/')) {
+    throw new Error('O link precisa começar com https://www.gov.br/');
   }
   return limpo;
 }
