@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>MedClin</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/telas.css">
+  <link rel="stylesheet" href="css/impressao.css" media="print">
+</head>
+<body>
+
+  <div id="entrada" class="entrada" hidden>
+    <div class="capa-entrada">
+      <p class="marca-grande">MedClin</p>
+      <svg class="pulso" viewBox="0 0 600 120" aria-hidden="true">
+        <path d="M0 70h190l18-26 20 26h34l16 34 30-96 26 82 14-20h252"/>
+      </svg>
+      <p>Médicos, encaixes, rede credenciada e orientações para o paciente em um só lugar.</p>
+    </div>
+    <section class="caixa-entrada">
+      <div id="conteudo-entrada"></div>
+    </section>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <aside class="lateral">
+      <p class="marca">MedClin</p>
+      <nav id="menu" aria-label="Principal"></nav>
+      <div class="conta">
+        <div class="quem">
+          <span class="avatar" id="iniciais" aria-hidden="true"></span>
+          <div>
+            <strong id="nome-usuario"></strong>
+            <span id="perfil-usuario"></span>
+          </div>
+        </div>
+        <button type="button" id="trocar-tema"></button>
+        <button type="button" id="trocar-senha"></button>
+        <button type="button" id="sair"></button>
+      </div>
+    </aside>
+
+    <div class="principal">
+      <header class="topo">
+        <label class="busca">
+          <span class="so-leitor">Buscar em todo o sistema</span>
+          <input type="search" id="busca" placeholder="Buscar médico, especialidade, clínica ou orientação">
+        </label>
+        <button type="button" class="faixa" id="faixa" hidden></button>
+      </header>
+      <main id="tela" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog id="janela" aria-labelledby="titulo-janela">
+    <form id="form-janela" novalidate>
+      <h2 id="titulo-janela"></h2>
+      <div id="campos-janela" class="campos"></div>
+      <p class="erro" id="erro-janela" role="alert"></p>
+      <div class="acoes">
+        <button type="submit" id="confirmar-janela">Salvar</button>
+        <button type="button" class="secundario" id="cancelar-janela">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="recado" class="recado" role="status" hidden></div>
+
+  <script src="js/icones.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/janela.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/painel.js"></script>
+  <script src="js/medicos.js"></script>
+  <script src="js/credenciadas.js"></script>
+  <script src="js/orientacoes.js"></script>
+  <script src="js/avisos.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/ti.js"></script>
+  <script src="js/busca.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
