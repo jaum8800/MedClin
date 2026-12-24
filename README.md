@@ -8,9 +8,11 @@ Sistema de mesa para a equipe de um hospital descobrir, em segundos, qual médic
 
 **Projeto em desenvolvimento.** É um projeto de estudo e não está em uso em nenhum hospital. O instalador do Windows ainda não foi testado.
 
-## O problema
+## Por que criei
 
-Em planilhas soltas, cada pessoa tem uma cópia diferente e a informação envelhece rápido. O MedClin junta médicos, encaixes, clínicas credenciadas e avisos em um só lugar, usado por várias pessoas ao mesmo tempo pela rede.
+Trabalhei como auxiliar administrativo em um hospital onde as consultas do dia a dia eram feitas em papel. Achar uma informação simples, como quem atende uma especialidade ou se há encaixe, tomava muito tempo, e se gastava muita folha.
+
+O MedClin junta médicos, encaixes, clínicas credenciadas e avisos em um só lugar, usado por várias pessoas ao mesmo tempo pela rede.
 
 ## O que ele faz
 
